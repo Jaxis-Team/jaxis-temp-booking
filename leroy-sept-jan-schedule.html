@@ -440,7 +440,8 @@ function renderGrid() {
   let html = '<div class="grid-wrap"><table><thead><tr><th>Time</th>';
   days.forEach(d => html += `<th>${d}</th>`);
   html += '</tr></thead><tbody>';
-  gridFor(isoDate(new Date())).forEach(row => {
+  // The template always shows the latest standing arrangement (gridV2, effective 30 Nov).
+  gridV2.forEach(row => {
     const [time, cells] = row;
     if (cells === "BREAK") {
       html += `<tr><td class="time-col">${time}</td><td class="break-row" colspan="5">BREAK</td></tr>`;
