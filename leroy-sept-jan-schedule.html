@@ -221,6 +221,32 @@ const grid = [
   ["20:30–21:00", ["Baby Class","Ally Lu",null,"Baby Class",null]],
 ];
 
+// From Mon 30 Nov 2026: Kate moves to Mon 14:50 and Tue 16:15 (was Tue + Thu 11:15);
+// AL's Wednesday class moves from 09:35 to 17:00. Dates before this keep the original grid.
+const GRID_V2_FROM = "2026-11-30";
+const gridV2 = [
+  ["09:00–09:30", [null,null,null,"Hannah",null]],
+  ["09:35–10:05", [null,"Jasper",null,"Jasper",null]],
+  ["10:05–10:35", [null,"Jasper",null,"Jasper",null]],
+  ["10:40–11:10", [null,"AL",null,"AL",null]],
+  ["12:00–13:00", "BREAK"],
+  ["13:10–13:40", ["Ruby",null,"Ruby","Ruby",null]],
+  ["13:45–14:15", ["Ray",null,"Win win","Ray",null]],
+  ["14:20–14:45", ["Dorothy",null,"Win win","Isla",null]],
+  ["14:45–15:20", [null,null,"Ray",null,null]],
+  ["14:50–15:30", ["Kate",null,null,null,null]],
+  ["16:15–16:55", [null,"Kate",null,null,null]],
+  ["16:25–16:55", [null,null,null,"Ariel",null]],
+  ["17:00–17:30", ["Ariel","Ariel","AL","Chih",null]],
+  ["17:35–18:05", ["SS1","SS1","SS1","SS1",null]],
+  ["18:10–18:40", ["A","A","A","A",null]],
+  ["18:45–19:15", ["B","B","B","B",null]],
+  ["19:20–19:50", ["C","SS2","C","SS2",null]],
+  ["19:55–20:25", ["D","D","D","D",null]],
+  ["20:30–21:00", ["Baby Class","Ally Lu",null,"Baby Class",null]],
+];
+function gridFor(iso) { return iso >= GRID_V2_FROM ? gridV2 : grid; }
+
 const babyRosterData = [
   { name: "Toby", days: ["Monday","Thursday"] },
   { name: "Candy", days: ["Thursday"] },
@@ -414,7 +440,7 @@ function renderGrid() {
   let html = '<div class="grid-wrap"><table><thead><tr><th>Time</th>';
   days.forEach(d => html += `<th>${d}</th>`);
   html += '</tr></thead><tbody>';
-  grid.forEach(row => {
+  gridFor(isoDate(new Date())).forEach(row => {
     const [time, cells] = row;
     if (cells === "BREAK") {
       html += `<tr><td class="time-col">${time}</td><td class="break-row" colspan="5">BREAK</td></tr>`;
@@ -460,7 +486,7 @@ function showDay(dayIndex) {
   const dayExceptions = exceptions[iso] || {};
   const dateLabel = dt.toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' });
   let html = `<div class="day-card"><div class="day-title">${dateLabel}</div>`;
-  grid.forEach(row => {
+  gridFor(iso).forEach(row => {
     const [time, cells] = row;
     if (cells === "BREAK") {
       html += `<div class="slot-row"><span class="slot-time">${time}</span><span class="slot-break">BREAK</span></div>`;
@@ -736,7 +762,7 @@ function renderWeek(offsetWeeks, containerId) {
       <div class="week-day-date">${dateLabel}</div>`;
 
     let hasSlot = false;
-    grid.forEach(row => {
+    gridFor(iso).forEach(row => {
       const [time, cells] = row;
       if (cells === "BREAK") return;
       const name = cells[i];
