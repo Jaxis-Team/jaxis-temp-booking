@@ -140,7 +140,7 @@
 
   <footer>
     此為人工追蹤紀錄，未連結任何線上預約系統。<br>
-    最後更新：2026-11-20 · 新學期課程已加入（Jasper 9/1–10/1 · Win Win 9/2–11/4）。
+    最後更新：2026-11-27 · 新學期課程已加入（Jasper 9/1–10/1 · Win Win 9/2–11/4）。
   </footer>
 </div>
 
@@ -208,7 +208,7 @@ function showKid(kid){
   const tbX2=document.getElementById("tb-next2");
   termNext2.forEach(d=>{
     tbX2.insertAdjacentHTML("beforeend",
-      `<tr><td>${d}</td><td>週${dow(d+"T12:00:00")}</td><td class="slots"><span>09:35</span><span>10:05</span></td><td>${d==="2026-11-19"?badge.yes:'<span class="badge b-up">Upcoming</span>'}</td></tr>`);
+      `<tr><td>${d}</td><td>週${dow(d+"T12:00:00")}</td><td class="slots"><span>09:35</span><span>10:05</span></td><td>${["2026-11-19","2026-11-24","2026-11-26"].includes(d)?badge.yes:'<span class="badge b-up">Upcoming</span>'}</td></tr>`);
   });
   const tbW=document.getElementById("tb-ww");
   termWW.forEach(r=>{
@@ -220,7 +220,7 @@ function showKid(kid){
   });
   const tbWN=document.getElementById("tb-wwnext");
   termWWNext.forEach(d=>{
-    const st = d==="2026-12-16" ? badge.makeup : ((d==="2026-11-11"||d==="2026-11-18") ? badge.yes : badge.up);
+    const st = d==="2026-12-16" ? badge.makeup : ((d==="2026-11-11"||d==="2026-11-18"||d==="2026-11-25") ? badge.yes : badge.up);
     tbWN.insertAdjacentHTML("beforeend",
       `<tr><td>${d}</td><td>週${dow(d+"T12:00:00")}</td><td class="slots"><span>13:45</span><span>14:15</span></td><td>${st}</td></tr>`);
   });
