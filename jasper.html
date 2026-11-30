@@ -208,7 +208,7 @@ function showKid(kid){
   const tbX2=document.getElementById("tb-next2");
   termNext2.forEach(d=>{
     tbX2.insertAdjacentHTML("beforeend",
-      `<tr><td>${d}</td><td>週${dow(d+"T12:00:00")}</td><td class="slots"><span>09:35</span><span>10:05</span></td><td>${["2026-11-19","2026-11-24","2026-11-26"].includes(d)?badge.yes:'<span class="badge b-up">Upcoming</span>'}</td></tr>`);
+      `<tr><td>${d}</td><td>週${dow(d+"T12:00:00")}</td><td class="slots"><span>09:35</span><span>10:05</span></td><td>${d==="2026-12-01"?badge.makeup:["2026-11-19","2026-11-24","2026-11-26"].includes(d)?badge.yes:'<span class="badge b-up">Upcoming</span>'}</td></tr>`);
   });
   const tbW=document.getElementById("tb-ww");
   termWW.forEach(r=>{
