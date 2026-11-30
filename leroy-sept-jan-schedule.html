@@ -22,6 +22,13 @@
     box-shadow: 0 1px 3px rgba(0,0,0,0.08);
   }
   .view-btn.active { background: #0c447c; color: #fff; }
+  .tz-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+  .tz-btn {
+    padding: 7px 14px; border: 1px solid #c9d3de; border-radius: 999px; background: #fff;
+    color: #0c447c; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .tz-btn.active { background: #0c447c; color: #fff; border-color: #0c447c; }
+  .tz-note { font-size: 12px; color: #6b7a8d; }
 
   .zoom-section { background: #fff; border-radius: 14px; padding: 16px; margin-bottom: 20px;
     box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
@@ -439,13 +446,36 @@ function gridPlanDay(name) {
   return null;
 }
 
+// Time-zone simulation for the Recurring Template only. Malaysia is UTC+8; Germany and Italy
+// are on CET (UTC+1) from late Oct to late Mar, so German time = Malaysia time - 7 hours.
+// All class times are 09:00-21:00 Malaysia, i.e. 02:00-14:00 German, so no day ever rolls over.
+let tzMode = 'MY';
+const TZ_SHIFT_MIN = { MY: 0, DE: -420 };
+function shiftClock(hhmm, mins) {
+  const [h, m] = hhmm.split(':').map(Number);
+  const t = ((h * 60 + m + mins) % 1440 + 1440) % 1440;
+  return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0');
+}
+function shiftRange(range, mins) {
+  if (!mins) return range;
+  return range.split('–').map(t => shiftClock(t, mins)).join('–');
+}
+function setTz(mode) { tzMode = mode; renderGrid(); }
+
 function renderGrid() {
-  let html = '<div class="grid-wrap"><table><thead><tr><th>Time</th>';
+  const shift = TZ_SHIFT_MIN[tzMode];
+  let html = `<div class="tz-bar">` +
+    `<button class="tz-btn ${tzMode==='MY'?'active':''}" onclick="setTz('MY')">🇲🇾 Malaysia time</button>` +
+    `<button class="tz-btn ${tzMode==='DE'?'active':''}" onclick="setTz('DE')">🇩🇪 German time (−7h)</button>` +
+    `<span class="tz-note">${tzMode==='DE' ? 'Simulation for Germany / Italy (CET, UTC+1): Malaysia time minus 7 hours.' : ''}</span></div>`;
+  html += `<div class="grid-wrap"><table><thead><tr><th>${tzMode==='DE' ? 'Time (Germany)' : 'Time'}</th>`;
   days.forEach(d => html += `<th>${d}</th>`);
   html += '</tr></thead><tbody>';
   // The template always shows the latest standing arrangement (gridV2, effective 30 Nov).
   gridV2.forEach(row => {
-    const [time, cells] = row;
+    const [baseTime, cells] = row;
+    const time = shiftRange(baseTime, shift);
+    const modalTime = tzMode === 'DE' ? time + ' (German time)' : time;
     if (cells === "BREAK") {
       html += `<tr><td class="time-col">${time}</td><td class="break-row" colspan="5">BREAK</td></tr>`;
       return;
@@ -458,7 +488,7 @@ function renderGrid() {
         const dayName = days[i];
         const override = gridPlanDay(name);
         const overrideArg = override ? `'${override}'` : 'null';
-        html += `<td><button class="name-btn" onclick="openModal('${name.replace(/'/g,"\\'")}','${time}','${dayName}', ${overrideArg}, isoDate(new Date()))">${name}</button></td>`;
+        html += `<td><button class="name-btn" onclick="openModal('${name.replace(/'/g,"\\'")}','${modalTime}','${dayName}', ${overrideArg}, isoDate(new Date()))">${name}</button></td>`;
       }
     });
     html += '</tr>';
