@@ -232,6 +232,28 @@ const students = {
       { time: "2026-12-01 17:00", att: "Upcoming" },
       { time: "2026-12-03 16:25", att: "Upcoming" },
       { time: "2026-12-07 17:00", att: "Upcoming" }
+    ],
+    futureTerm: [
+      { time: "2026-12-08 17:00", att: "待預約" },
+      { time: "2026-12-10 16:25", att: "待預約" },
+      { time: "2026-12-14 17:00", att: "待預約" },
+      { time: "2026-12-15 17:00", att: "待預約" },
+      { time: "2026-12-17 16:25", att: "待預約" },
+      { time: "2026-12-21 17:00", att: "待預約" },
+      { time: "2026-12-22 17:00", att: "待預約" },
+      { time: "2026-12-24 16:25", att: "待預約" },
+      { time: "2026-12-28 17:00", att: "待預約" },
+      { time: "2026-12-29 17:00", att: "待預約" },
+      { time: "2026-12-31 16:25", att: "待預約" },
+      { time: "2027-01-04 17:00", att: "待預約" },
+      { time: "2027-01-05 17:00", att: "待預約" },
+      { time: "2027-01-07 16:25", att: "待預約" },
+      { time: "2027-01-11 17:00", att: "待預約" },
+      { time: "2027-01-12 17:00", att: "待預約" },
+      { time: "2027-01-14 16:25", att: "待預約" },
+      { time: "2027-01-18 17:00", att: "待預約" },
+      { time: "2027-01-19 17:00", att: "待預約" },
+      { time: "2027-01-21 16:25", att: "待預約" }
     ]
   },
   "Kate": {
@@ -363,6 +385,9 @@ names.forEach((name, i) => {
   if (s.nextTerm && s.nextTerm.length) {
     html += `<div class="card"><span class="section-badge" class="badge-new">新期 New Term（${s.nextTerm.length}）</span>${buildTable(s.nextTerm, s.points)}</div>`;
   }
+  if (s.futureTerm && s.futureTerm.length) {
+    html += `<div class="card"><span class="section-badge" style="color:#666;background:#f0f0f0">下期預排 Future Term（${s.futureTerm.length}）</span>${buildTable(s.futureTerm, s.points)}</div>`;
+  }
   if (!s.oldTerm.length && !s.newTerm.length && !(s.nextTerm && s.nextTerm.length)) {
     html += '<div class="card"><div class="empty-note">目前無排課紀錄</div></div>';
   }
@@ -384,6 +409,7 @@ function downloadSummary() {
     s.oldTerm.forEach(r => { csv += `${name},Old Term,${fmt(r.time)},${s.points},${r.att}\n`; });
     s.newTerm.forEach(r => { csv += `${name},New Term,${fmt(r.time)},${s.points},${r.att}\n`; });
     if (s.nextTerm) s.nextTerm.forEach(r => { csv += `${name},Next Term,${fmt(r.time)},${s.points},${r.att}\n`; });
+    if (s.futureTerm) s.futureTerm.forEach(r => { csv += `${name},Future Term,${fmt(r.time)},${s.points},${r.att}\n`; });
   });
   csv += "\n共用點數卡,,總剩餘,202\n舊卡,,使用量,500 / 500（已用完）\n新卡,,使用量,298 / 500（剩202）\n";
   const blob = new Blob(["\uFEFF"+csv], {type:"text/csv;charset=utf-8;"});
