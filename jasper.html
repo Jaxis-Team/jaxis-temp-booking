@@ -116,6 +116,34 @@
       <table><thead><tr><th>日期</th><th>星期</th><th>時段</th><th>狀態</th></tr></thead>
         <tbody id="tb-next2"></tbody></table>
     </div>
+    <div class="card">
+      <h2>補課（6 堂）</h2>
+      <table><thead><tr><th>日期</th><th>星期</th><th>時間</th><th>補課對象</th></tr></thead>
+      <tbody>
+        <tr><td>12/7</td><td>週一</td><td>10:00–11:00</td><td>補 8/18</td></tr>
+        <tr><td>12/21</td><td>週一</td><td>10:00–11:00</td><td>補 8/20</td></tr>
+        <tr><td>12/29</td><td>週二</td><td>14:00–15:00</td><td>補 12/15</td></tr>
+        <tr><td>12/30</td><td>週三</td><td>15:30–16:30</td><td>補 12/17</td></tr>
+        <tr><td>1/5</td><td>週二</td><td>14:00–15:00</td><td>補 12/22</td></tr>
+        <tr><td>1/6</td><td>週三</td><td>15:30–16:30</td><td>補 12/1</td></tr>
+      </tbody></table>
+    </div>
+    <div class="card">
+      <h2>新一期課程（10 堂） <span class="batch-tag">· 週二 14:00–15:00 ／ 週三 15:30–16:30 · 待預約</span></h2>
+      <table><thead><tr><th>日期</th><th>星期</th><th>時間</th><th>狀態</th></tr></thead>
+      <tbody>
+        <tr><td>1/12</td><td>週二</td><td>14:00–15:00</td><td><span class="badge" style="background:#eee;color:#888">待預約</span></td></tr>
+        <tr><td>1/13</td><td>週三</td><td>15:30–16:30</td><td><span class="badge" style="background:#eee;color:#888">待預約</span></td></tr>
+        <tr><td>1/19</td><td>週二</td><td>14:00–15:00</td><td><span class="badge" style="background:#eee;color:#888">待預約</span></td></tr>
+        <tr><td>1/20</td><td>週三</td><td>15:30–16:30</td><td><span class="badge" style="background:#eee;color:#888">待預約</span></td></tr>
+        <tr><td>1/26</td><td>週二</td><td>14:00–15:00</td><td><span class="badge" style="background:#eee;color:#888">待預約</span></td></tr>
+        <tr><td>1/27</td><td>週三</td><td>15:30–16:30</td><td><span class="badge" style="background:#eee;color:#888">待預約</span></td></tr>
+        <tr><td>2/2</td><td>週二</td><td>14:00–15:00</td><td><span class="badge" style="background:#eee;color:#888">待預約</span></td></tr>
+        <tr><td>2/3</td><td>週三</td><td>15:30–16:30</td><td><span class="badge" style="background:#eee;color:#888">待預約</span></td></tr>
+        <tr><td>2/16</td><td>週二</td><td>14:00–15:00</td><td><span class="badge" style="background:#eee;color:#888">待預約</span></td></tr>
+        <tr><td>2/17</td><td>週三</td><td>15:30–16:30</td><td><span class="badge" style="background:#eee;color:#888">待預約</span></td></tr>
+      </tbody></table>
+    </div>
   </div>
 
   <div id="view-winwin" style="display:none">
@@ -208,7 +236,7 @@ function showKid(kid){
   const tbX2=document.getElementById("tb-next2");
   termNext2.forEach(d=>{
     tbX2.insertAdjacentHTML("beforeend",
-      `<tr><td>${d}</td><td>週${dow(d+"T12:00:00")}</td><td class="slots"><span>09:35</span><span>10:05</span></td><td>${d==="2026-12-01"?badge.makeup:["2026-11-19","2026-11-24","2026-11-26"].includes(d)?badge.yes:'<span class="badge b-up">Upcoming</span>'}</td></tr>`);
+      `<tr><td>${d}</td><td>週${dow(d+"T12:00:00")}</td><td class="slots"><span>09:35</span><span>10:05</span></td><td>${["2026-11-19","2026-11-24","2026-11-26"].includes(d)?badge.yes:["2026-12-01","2026-12-15","2026-12-17","2026-12-22"].includes(d)?'<span class="badge" style="background:#FFF3D6;color:#8A6400">請見下方補課日 ↓</span>':'<span class="badge b-up">Upcoming</span>'}</td></tr>`);
   });
   const tbW=document.getElementById("tb-ww");
   termWW.forEach(r=>{
