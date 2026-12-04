@@ -248,7 +248,7 @@ function showKid(kid){
   });
   const tbWN=document.getElementById("tb-wwnext");
   termWWNext.forEach(d=>{
-    const st = d==="2026-12-16" ? badge.makeup : ((d==="2026-11-11"||d==="2026-11-18"||d==="2026-11-25"||d==="2026-12-02"||d==="2026-12-09") ? badge.yes : badge.up);
+    const st = (d==="2026-12-16"||d==="2026-12-02") ? badge.makeup : ((d==="2026-11-11"||d==="2026-11-18"||d==="2026-11-25"||d==="2026-12-09") ? badge.yes : badge.up);
     tbWN.insertAdjacentHTML("beforeend",
       `<tr><td>${d}</td><td>週${dow(d+"T12:00:00")}</td><td class="slots"><span>13:45</span><span>14:15</span></td><td>${st}</td></tr>`);
   });
