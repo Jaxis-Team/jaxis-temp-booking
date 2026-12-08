@@ -1,3 +1,5 @@
+
+  <div id="makeup-banners"></div>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -123,6 +125,9 @@
   .wk-empty { color: #ccc; font-size: 11px; font-style: italic; padding: 10px 0; text-align: center; }
 
   .footer { text-align: center; font-size: 11px; color: #a0acbb; margin-top: 20px; }
+
+  .makeup-banner { background: #B02234; color: #fff; padding: 12px 20px; border-radius: 8px; margin: 12px 0; font-weight: bold; font-size: 15px; text-align: center; }
+  .makeup-banner span { font-size: 13px; font-weight: normal; }
 </style>
 </head>
 <body>
@@ -886,6 +891,26 @@ function renderTrials() {
 renderGrid();
 renderDayView();
 renderTrials();
+</script>
+
+<script>
+(function(){
+  var el = document.getElementById('makeup-banners');
+  if (!el || typeof exceptions === 'undefined') return;
+  var html = '';
+  var days = ['\u65E5','\u4E00','\u4E8C','\u4E09','\u56DB','\u4E94','\u516D'];
+  Object.keys(exceptions).sort().forEach(function(date){
+    var exc = exceptions[date];
+    if (!exc.additions) return;
+    exc.additions.forEach(function(a){
+      if (!a.makeup) return;
+      var d = new Date(date + 'T00:00:00');
+      var label = (d.getMonth()+1) + '/' + d.getDate() + '\uFF08' + days[d.getDay()] + '\uFF09';
+      html += '<div class="makeup-banner">\u2757 MAKEUP CLASS \u88DC\u8AB2: ' + label + ' ' + a.time + ' \u2014 ' + a.name + '</div>';
+    });
+  });
+  el.innerHTML = html;
+})();
 </script>
 </body>
 </html>
