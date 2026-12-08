@@ -131,6 +131,7 @@
 <body>
 <div class="container">
   <h1>🗓 Leroy — New Term Schedule</h1>
+<div id="makeup-banners" style="max-width:860px;margin:10px auto;"></div>
   <div class="subtitle">September 2026 – January 2027 · Tap a name for class details</div>
 
   <div class="view-toggle">
@@ -156,10 +157,7 @@
   <div id="nextWeekView" style="display:none;"></div>
 
   <div class="footer">Tap any student/class name to view planning details (coming soon) · Schedule confirmed as of Aug 20, 2026</div>
-</div>
-  <div id="makeup-banners"></div>
-
-<div class="modal-overlay" id="modalOverlay">
+</div><div class="modal-overlay" id="modalOverlay">
   <div class="modal">
     <button class="close-btn" onclick="closeModal()">✕</button>
     <h2 id="modalName"></h2>
@@ -894,18 +892,18 @@ renderTrials();
 
 <script>
 (function(){
-  var el = document.getElementById('makeup-banners');
-  if (!el || typeof exceptions === 'undefined') return;
-  var html = '';
-  var days = ['\u65E5','\u4E00','\u4E8C','\u4E09','\u56DB','\u4E94','\u516D'];
+  var el = document.getElementById("makeup-banners");
+  if (!el || typeof exceptions === "undefined") return;
+  var days = ["\u65E5","\u4E00","\u4E8C","\u4E09","\u56DB","\u4E94","\u516D"];
+  var html = "";
   Object.keys(exceptions).sort().forEach(function(date){
     var exc = exceptions[date];
     if (!exc.additions) return;
     exc.additions.forEach(function(a){
       if (!a.makeup) return;
-      var d = new Date(date + 'T00:00:00');
-      var label = (d.getMonth()+1) + '/' + d.getDate() + '\uFF08' + days[d.getDay()] + '\uFF09';
-      html += '<div class="makeup-banner">\u2757 MAKEUP CLASS \u88DC\u8AB2: ' + label + ' ' + a.time + ' \u2014 ' + a.name + '</div>';
+      var d = new Date(date + "T00:00:00");
+      var label = (d.getMonth()+1) + "/" + d.getDate() + "\uFF08" + days[d.getDay()] + "\uFF09";
+      html += "<div class=\"makeup-banner\">\u2757 MAKEUP CLASS \u88DC\u8AB2: " + label + " " + a.time + " \u2014 " + a.name + "</div>";
     });
   });
   el.innerHTML = html;
