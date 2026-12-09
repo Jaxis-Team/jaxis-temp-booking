@@ -720,30 +720,30 @@ const trialInfo = {
   "Jeremy": [
     "PAID trial — 30 mins",
     "Age: 7",
-    "Predicted level: 超初階",
+    "Predicted level: Super beginner",
     "Learning English: 2–3 years",
-    "Phonics (self-rated): 已熟悉A-Z自然發音, 已熟…",
-    "Reading (self-rated): 只能閱讀短句，還無法閱…",
-    "Listening (self-rated): 只聽懂部分單字，大部分…",
-    "Talking with a foreign teacher: 只能聽懂 但不太能回答",
-    "Previous main English teacher: 中師",
-    "Goals: 提升學習英文熱忱和意願, 提升閱讀/拼字能力, 維持/提升口說能力, 提升理解力",
-    "Previous learning: 補習班（團課）, 線上一對一家教, 台灣公立學校英文課程",
-    "(Parent form answers marked … were cut off in the sheet screenshot)",
+    "Phonics (self-rated): Familiar with A–Z phonics, already fam… (answer cut off)",
+    "Reading (self-rated): Can only read short sentences, cannot yet read … (answer cut off)",
+    "Listening (self-rated): Understands only some words, most … (answer cut off)",
+    "Talking with a foreign teacher: Can understand, but can't really answer",
+    "Previous main English teacher: Chinese-speaking teacher",
+    "Goals: Boost enthusiasm and willingness to learn English; improve reading/spelling; maintain/improve speaking; improve comprehension",
+    "Previous learning: Cram school (group classes), online 1-on-1 tutor, Taiwan public school English classes",
+    "(Answers marked … were cut off in the sheet screenshot)",
   ],
   "Nick": [
     "PAID trial — 30 mins",
     "Age: 9",
-    "Predicted level: 初中階",
+    "Predicted level: Beginner–intermediate",
     "Learning English: 3+ years",
-    "Phonics (self-rated): 已熟悉A-Z自然發音, 已熟…",
-    "Reading (self-rated): 正在嘗試閱讀小說，但理…",
-    "Listening (self-rated): 能聽懂大約一半，其餘用…",
-    "Talking with a foreign teacher: 只能聽懂 但不太能回答",
-    "Previous main English teacher: 中師",
-    "Goals: 提升學習英文熱忱和意願, 提升閱讀/拼字能力, 維持/提升口說能力, 提升理解力",
-    "Previous learning: 補習班（團課）, 線上一對一家教, 台灣公立學校英文課程",
-    "(Parent form answers marked … were cut off in the sheet screenshot)",
+    "Phonics (self-rated): Familiar with A–Z phonics, already fam… (answer cut off)",
+    "Reading (self-rated): Trying to read novels, but comprehension … (answer cut off)",
+    "Listening (self-rated): Understands about half, the rest … (answer cut off)",
+    "Talking with a foreign teacher: Can understand, but can't really answer",
+    "Previous main English teacher: Chinese-speaking teacher",
+    "Goals: Boost enthusiasm and willingness to learn English; improve reading/spelling; maintain/improve speaking; improve comprehension",
+    "Previous learning: Cram school (group classes), online 1-on-1 tutor, Taiwan public school English classes",
+    "(Answers marked … were cut off in the sheet screenshot)",
   ],
 };
 
@@ -851,7 +851,7 @@ const exceptions = {
   "2026-12-09": {
     additions: [
       { time: "15:30–16:30", name: "Jasper", makeup: true },
-      { time: "20:30–20:50", name: "Mike", tag: "FREE TRIAL" },
+      { time: "20:30–20:50", name: "Mike", tag: "FREE TRIAL", banner: "FREE TRIAL :" },
     ],
   },
   "2026-12-12": {
@@ -968,10 +968,10 @@ renderTrials();
     var exc = exceptions[date];
     if (!exc.additions) return;
     exc.additions.forEach(function(a){
-      if (!a.makeup && !a.meeting) return;
+      if (!a.makeup && !a.meeting && !a.banner) return;
       var d = new Date(date + "T00:00:00");
       var label = (d.getMonth()+1) + "/" + d.getDate() + "\uFF08" + days[d.getDay()] + "\uFF09";
-      html += "<div class=\"makeup-banner\">\u2757 " + (a.meeting ? "MEETING :" : "MAKEUP CLASS \u88DC\u8AB2:") + " " + label + " " + a.time + " \u2014 " + a.name + "</div>";
+      html += "<div class=\"makeup-banner\">\u2757 " + (a.banner ? a.banner : a.meeting ? "MEETING :" : "MAKEUP CLASS \u88DC\u8AB2:") + " " + label + " " + a.time + " \u2014 " + a.name + "</div>";
     });
   });
   html += "<div class=\"trial-banner\">multiple WEEKENDS TRIALS</div>";
