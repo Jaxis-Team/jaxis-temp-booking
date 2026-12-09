@@ -66,7 +66,7 @@
   .name-btn:hover { background: #0c447c; color: #fff; }
   .empty-cell { color: #ccc; }
 
-  .day-buttons { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 16px; }
+  .day-buttons { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-bottom: 16px; }
   .day-btn {
     padding: 8px 4px; border: none; border-radius: 8px; background: #fff;
     color: #33475b; font-size: 11px; font-weight: 600; cursor: pointer;
@@ -120,6 +120,7 @@
   .wk-tag.cancel { background: #fadbd8; color: #922b21; }
   .wk-tag.moved { background: #fff3cd; color: #7a5200; }
   .wk-tag.makeup { background: #B02234; color: #fff; font-weight: bold; }
+  .day-note { background: #fff8e1; border-left: 4px solid #f0b429; color: #6b4e00; border-radius: 6px; padding: 8px 10px; font-size: 12px; line-height: 1.5; margin: 6px 0; }
   .wk-empty { color: #ccc; font-size: 11px; font-style: italic; padding: 10px 0; text-align: center; }
 
   .footer { text-align: center; font-size: 11px; color: #a0acbb; margin-top: 20px; }
@@ -222,6 +223,8 @@ allNames.forEach(name => {
 });
 
 const days = ["Monday","Tuesday","Wednesday","Thursday","Friday"];
+const daysAll = days.concat(["Saturday","Sunday"]); // Day-by-Day / This Week / Next Week show the weekend too
+
 const grid = [
   ["09:00–09:30", [null,null,null,"Hannah",null]],
   ["09:35–10:05", [null,"Jasper","AL","Jasper",null]],
@@ -512,11 +515,11 @@ function renderGrid() {
 function renderDayView() {
   let btnHtml = '<div class="day-buttons">';
   const monday = getMonday(0);
-  days.forEach((d, i) => {
+  daysAll.forEach((d, i) => {
     const dt = new Date(monday);
     dt.setDate(monday.getDate() + i);
     const dateLabel = dt.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
-    btnHtml += `<button class="day-btn ${i===0?'active':''}" onclick="showDay(${i})">${d}<br><span style="font-size:9px; opacity:0.75;">${dateLabel}</span></button>`;
+    btnHtml += `<button class="day-btn ${i===0?'active':''}" onclick="showDay(${i})">${d.slice(0,3)}<br><span style="font-size:9px; opacity:0.75;">${dateLabel}</span></button>`;
   });
   btnHtml += '</div><div id="dayCard"></div>';
   document.getElementById('dayView').innerHTML = btnHtml;
@@ -532,6 +535,8 @@ function showDay(dayIndex) {
   const dayExceptions = exceptions[iso] || {};
   const dateLabel = dt.toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' });
   let html = `<div class="day-card"><div class="day-title">${dateLabel}</div>`;
+  if (dayExceptions.note) html += `<div class="day-note">📝 ${dayExceptions.note}</div>`;
+  let dayHasSlot = false;
   gridFor(iso).forEach(row => {
     const [time, cells] = row;
     if (cells === "BREAK") {
@@ -540,20 +545,22 @@ function showDay(dayIndex) {
     }
     const name = cells[dayIndex];
     if (!name) return;
+    dayHasSlot = true;
     const exc = dayExceptions[name];
     if (exc && exc.type === 'break') {
       html += `<div class="slot-row"><span class="slot-time">${time}</span><span class="slot-break">BREAK</span></div>`;
     } else if (exc && exc.type === 'cancel') {
       html += `<div class="slot-row"><span class="slot-time">${time}</span><span class="wk-slot-name cancelled">${name}</span><span class="wk-tag cancel">OFF</span></div>`;
     } else if (exc && exc.type === 'moved') {
-      html += `<div class="slot-row"><span class="slot-time">${time}</span><button class="name-btn" style="width:auto; padding:6px 12px;" onclick="openModal('${name.replace(/'/g,"\\'")}','${time}','${days[dayIndex]}', null, '${iso}')">${name}</button><span class="wk-tag moved">→ ${exc.newTime}</span></div>`;
+      html += `<div class="slot-row"><span class="slot-time">${time}</span><button class="name-btn" style="width:auto; padding:6px 12px;" onclick="openModal('${name.replace(/'/g,"\\'")}','${time}','${daysAll[dayIndex]}', null, '${iso}')">${name}</button><span class="wk-tag moved">→ ${exc.newTime}</span></div>`;
     } else {
-      html += `<div class="slot-row"><span class="slot-time">${time}</span><button class="name-btn" style="width:auto; padding:6px 12px;" onclick="openModal('${name.replace(/'/g,"\\'")}','${time}','${days[dayIndex]}', null, '${iso}')">${name}</button></div>`;
+      html += `<div class="slot-row"><span class="slot-time">${time}</span><button class="name-btn" style="width:auto; padding:6px 12px;" onclick="openModal('${name.replace(/'/g,"\\'")}','${time}','${daysAll[dayIndex]}', null, '${iso}')">${name}</button></div>`;
     }
   });
+  if (!dayHasSlot && !(dayExceptions.additions && dayExceptions.additions.length)) html += `<div class="wk-empty">No classes</div>`;
   if (dayExceptions.additions) {
     dayExceptions.additions.forEach(add => {
-      html += `<div class="slot-row"><span class="slot-time">${add.time}</span><button class="name-btn" style="width:auto; padding:6px 12px;" onclick="openModal('${add.name.replace(/'/g,"\\'")}','${add.time}','${days[dayIndex]}', null, '${iso}')">${add.name}</button><span class="wk-tag ${add.makeup?"makeup":"moved"}">${add.makeup?"補課":"ADDED"}</span></div>`;
+      html += `<div class="slot-row"><span class="slot-time">${add.time}</span><button class="name-btn" style="width:auto; padding:6px 12px;" onclick="openModal('${add.name.replace(/'/g,"\\'")}','${add.time}','${daysAll[dayIndex]}', null, '${iso}')">${add.name}</button><span class="wk-tag ${add.makeup?"makeup":"moved"}">${add.makeup?"補課":"ADDED"}</span></div>`;
     });
   }
   html += '</div>';
@@ -823,15 +830,16 @@ const exceptions = {
 function renderWeek(offsetWeeks, containerId) {
   const monday = getMonday(offsetWeeks);
   let html = '<div class="week-grid">';
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < 7; i++) {
     const d = new Date(monday);
     d.setDate(monday.getDate() + i);
     const iso = isoDate(d);
     const dateLabel = d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
     const dayExceptions = exceptions[iso] || {};
 
-    html += `<div class="week-day-card"><div class="week-day-header">${days[i]}</div>
+    html += `<div class="week-day-card"><div class="week-day-header">${daysAll[i]}</div>
       <div class="week-day-date">${dateLabel}</div>`;
+    if (dayExceptions.note) html += `<div class="day-note">📝 ${dayExceptions.note}</div>`;
 
     let hasSlot = false;
     gridFor(iso).forEach(row => {
