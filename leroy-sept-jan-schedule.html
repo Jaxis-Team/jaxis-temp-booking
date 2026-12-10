@@ -1030,10 +1030,11 @@ renderTrials();
     var exc = exceptions[date];
     if (!exc.additions) return;
     exc.additions.forEach(function(a){
-      if (!a.makeup && !a.meeting && !a.banner) return;
+      var trialTag = a.tag && /TRIAL/.test(a.tag) ? a.tag + " CLASS :" : "";
+      if (!a.makeup && !a.meeting && !a.banner && !trialTag) return;
       var d = new Date(date + "T00:00:00");
       var label = (d.getMonth()+1) + "/" + d.getDate() + "\uFF08" + days[d.getDay()] + "\uFF09";
-      html += "<div class=\"makeup-banner\">\u2757 " + (a.banner ? a.banner : a.meeting ? "MEETING :" : "MAKEUP CLASS \u88DC\u8AB2:") + " " + label + " " + a.time + " \u2014 " + a.name + "</div>";
+      html += "<div class=\"makeup-banner\">\u2757 " + (a.banner ? a.banner : trialTag ? trialTag : a.meeting ? "MEETING :" : "MAKEUP CLASS \u88DC\u8AB2:") + " " + label + " " + a.time + " \u2014 " + a.name + "</div>";
     });
   });
   html += "<div class=\"trial-banner\">multiple WEEKENDS TRIALS</div>";
