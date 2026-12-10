@@ -239,12 +239,27 @@
     </div>
   </div>
 
+  <div class="card">
+    <div class="term-head">
+      <h2>第五學期 New Term (Dec–Feb)</h2>
+      <span class="tag pending">20 堂 · 待確認</span>
+    </div>
+    <table>
+      <thead><tr><th>日期 Date</th><th>時間 Time</th><th class="st">狀態 Status</th></tr></thead>
+      <tbody id="term5-body"></tbody>
+    </table>
+    <div style="font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.6">
+      Mon/Thu 13:45–14:15 · Wed 14:45–15:20 ·
+      待購買新課卡後改為「已預約」。Needs a new class card — status becomes Booked once points are purchased.
+    </div>
+  </div>
+
   <button class="dl-btn" onclick="downloadCSV()">⬇ 下載總表 Download CSV</button>
 
   <div class="footer">
     手動追蹤系統，未連接任何線上預約平台。每次預約或出席狀態變動後需重新整理此頁。<br>
     Manual tracking dashboard — not connected to any live booking platform.<br>
-    Updated: 2026-12-04
+    Updated: 2026-12-10
   </div>
 
 </div>
@@ -319,6 +334,28 @@ const term4 = [
   { date: "2026-12-14", time: "13:45", status: "Upcoming" },
   { date: "2026-12-16", time: "14:45", status: "Upcoming" }
 ];
+const term5 = [
+  { date: "2026-12-21", time: "13:45", status: "待確認" },
+  { date: "2026-12-24", time: "13:45", status: "待確認" },
+  { date: "2026-12-28", time: "13:45", status: "待確認" },
+  { date: "2026-12-30", time: "14:45", status: "待確認" },
+  { date: "2026-12-31", time: "13:45", status: "待確認" },
+  { date: "2027-01-04", time: "13:45", status: "待確認" },
+  { date: "2027-01-06", time: "14:45", status: "待確認" },
+  { date: "2027-01-07", time: "13:45", status: "待確認" },
+  { date: "2027-01-11", time: "13:45", status: "待確認" },
+  { date: "2027-01-13", time: "14:45", status: "待確認" },
+  { date: "2027-01-14", time: "13:45", status: "待確認" },
+  { date: "2027-01-18", time: "13:45", status: "待確認" },
+  { date: "2027-01-20", time: "14:45", status: "待確認" },
+  { date: "2027-01-21", time: "13:45", status: "待確認" },
+  { date: "2027-01-25", time: "13:45", status: "待確認" },
+  { date: "2027-01-27", time: "14:45", status: "待確認" },
+  { date: "2027-01-28", time: "13:45", status: "待確認" },
+  { date: "2027-02-01", time: "13:45", status: "待確認" },
+  { date: "2027-02-03", time: "14:45", status: "待確認" },
+  { date: "2027-02-04", time: "13:45", status: "待確認" }
+];
 
 const MAKEUP_URL = "https://docs.google.com/forms/d/1WT4dLtC7vDA-d0vtCzwMAeuwIaJ9HvNEKE21Nsaa1jw/viewform";
 function badge(s) {
@@ -337,6 +374,7 @@ render(oldTerm, 'old-body');
 render(newTerm, 'new-body');
 render(term3, 'term3-body');
  render(term4, 'term4-body');
+ render(term5, 'term5-body');
 
 function downloadCSV() {
   let csv = "Section,Date,Time,Status\n";
@@ -344,6 +382,7 @@ function downloadCSV() {
   newTerm.forEach(r => csv += `New Term,${r.date},${r.time},${r.status}\n`);
   term3.forEach(r => csv += `New Term,${r.date},${r.time},${r.status}\n`);
   term4.forEach(r => csv += `New Term Nov-Dec,${r.date},${r.time},${r.status}\n`);
+  term5.forEach(r => csv += `New Term Dec-Feb (Pending),${r.date},${r.time},${r.status}\n`);
   const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
