@@ -271,7 +271,35 @@ const gridV2 = [
   ["19:55–20:25", ["D","D","D","D",null]],
   ["20:30–21:00", ["Baby Class","Ally Lu",null,"Baby Class",null]],
 ];
-function gridFor(iso) { return iso >= GRID_V2_FROM ? gridV2 : grid; }
+// Germany / Italy trip (Malaysia time shown): classes can't start before 12:00 Malaysia time
+// (05:00 German time), so Jasper and Hannah move to the afternoon. AL keeps his 11:30 slot
+// (his term ends 21 Jan). The 12:00-13:00 BREAK row is not applied while abroad.
+const GRID_V3_FROM = "2026-12-22";
+const GRID_V3_TO = "2027-02-20";
+const gridV3 = [
+  ["11:30–12:00", [null,"AL",null,"AL",null]],
+  ["13:10–13:40", ["Ruby",null,"Ruby","Ruby",null]],
+  ["13:25–13:55", [null,"Hannah",null,null,null]],
+  ["13:45–14:15", ["Ray",null,"Win win","Ray",null]],
+  ["14:00–15:00", [null,"Jasper",null,null,null]],
+  ["14:20–14:45", ["Dorothy",null,"Win win","Isla",null]],
+  ["14:45–15:20", [null,null,"Ray",null,null]],
+  ["14:50–15:30", ["Kate",null,null,null,null]],
+  ["15:30–16:30", [null,null,"Jasper",null,null]],
+  ["16:15–16:55", [null,"Kate",null,null,null]],
+  ["16:25–16:55", [null,null,null,"Ariel",null]],
+  ["17:00–17:30", ["Ariel","Ariel","AL","Chih",null]],
+  ["17:35–18:05", ["SS1","SS1","SS1","SS1",null]],
+  ["18:10–18:40", ["A","A","A","A",null]],
+  ["18:45–19:15", ["B","B","B","B",null]],
+  ["19:20–19:50", ["C","SS2","C","SS2",null]],
+  ["19:55–20:25", ["D","D","D","D",null]],
+  ["20:30–21:00", ["Baby Class","Ally Lu",null,"Baby Class",null]],
+];
+function gridFor(iso) {
+  if (iso >= GRID_V3_FROM && iso <= GRID_V3_TO) return gridV3;
+  return iso >= GRID_V2_FROM ? gridV2 : grid;
+}
 
 const babyRosterData = [
   { name: "Toby", days: ["Monday","Thursday"] },
