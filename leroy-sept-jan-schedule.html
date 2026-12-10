@@ -174,6 +174,7 @@
 
 <script>
 const zoomLinks = {
+  "TRIAL CLASS": "https://us02web.zoom.us/j/89985439775",
   "Ally Lu": "https://us02web.zoom.us/j/83602797003",
   "Dorothy": "https://us02web.zoom.us/j/84413843734",
   "Chih": "https://us02web.zoom.us/j/85445182933",
@@ -211,7 +212,7 @@ const zoomLinks = {
 };
 
 const allNames = ["Hannah","Jasper","AL","Kate","Ruby","Ray","Win win","Dorothy","Isla",
-  "Ariel","Chih","SS1","A","B","C","D","SS2","Baby Class","Ally Lu"];
+  "Ariel","Chih","SS1","A","B","C","D","SS2","Baby Class","Ally Lu","TRIAL CLASS"];
 
 const zoomGrid = document.getElementById('zoomGrid');
 allNames.forEach(name => {
@@ -607,7 +608,7 @@ function openModal(name, time, day, planDayOverride, refDateISO) {
     zoomSection.innerHTML = `<div class="modal-section-title">Trial Student Info</div>` +
       `<div style="font-size:13px; color:#1a2634; line-height:1.8;">` +
       trialInfo[name].map(line => `• ${line}`).join('<br>') +
-      `</div>`;
+      `</div><a class="modal-zoom-link" href="${zoomLinks['TRIAL CLASS']}" target="_blank">Join Trial Zoom →</a>`;
     document.getElementById('modalPlanContent').innerHTML = `<div class="placeholder-note">📌 This is a trial class — no lesson plan on file.</div>`;
     document.getElementById('modalOverlay').classList.add('show');
     return;
@@ -789,7 +790,7 @@ const trials = [
   { date: "2026-10-30", time: "20:30–21:00", name: "Lesley" },
   { date: "2026-12-09", time: "20:30–20:50", name: "Apple" },
   { date: "2026-12-13", time: "10:10–10:30", name: "Theo" },
-  { date: "2026-12-16", time: "20:30–20:50", name: "Haru" },
+  { date: "2026-12-10", time: "21:00–21:20", name: "Haru" },
   { date: "2026-12-13", time: "10:35–11:05", name: "Jeremy" },
   { date: "2026-12-13", time: "11:10–11:40", name: "Nick" },
 ];
@@ -888,6 +889,11 @@ const exceptions = {
       { time: "20:30–20:50", name: "Apple", tag: "FREE TRIAL", banner: "FREE TRIAL :" },
     ],
   },
+  "2026-12-10": {
+    additions: [
+      { time: "21:00–21:20", name: "Haru", tag: "FREE TRIAL" },
+    ],
+  },
   "2026-12-12": {
     additions: [
       { time: "10:10–10:40", name: "Chih", makeup: true },
@@ -906,9 +912,6 @@ const exceptions = {
   },
   "2026-12-16": {
     "Win win": { type: "cancel" },
-    additions: [
-      { time: "20:30–20:50", name: "Haru", tag: "FREE TRIAL" },
-    ],
   },
   "2026-12-17": {
     "Jasper": { type: "cancel" },
