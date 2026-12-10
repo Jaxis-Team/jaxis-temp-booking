@@ -99,11 +99,11 @@
   <div class="card">
     <div class="card-title">共用點數卡</div>
     <div class="points-row">
-      <div><div class="metric-label">總剩餘點數</div><div class="metric-value ok">202</div></div>
+      <div><div class="metric-label">總剩餘點數</div><div class="metric-value ok">82</div></div>
     </div>
     <div style="margin-top:10px;font-size:12px;color:var(--text-sub);line-height:1.8;">
       舊卡：500 / 500 已用（已用完）· 到期 2027-04-03<br>
-      新卡：298 / 500 已用（剩 202）· 購於 10/14 · 到期 2027-04-14
+      新卡：418 / 500 已用（剩 82）· 購於 10/14 · 到期 2027-04-14
     </div>
   </div>
 
@@ -256,26 +256,26 @@ const students = {
       { time: "2026-12-07 17:00", att: "已補課", note: "延至 12/8" }
     ],
     futureTerm: [
-      { time: "2026-12-10 16:25", att: "待預約" },
-      { time: "2026-12-14 17:00", att: "待預約" },
-      { time: "2026-12-15 17:00", att: "待預約" },
-      { time: "2026-12-17 16:25", att: "待預約" },
-      { time: "2026-12-21 17:00", att: "待預約" },
-      { time: "2026-12-22 17:00", att: "待預約" },
-      { time: "2026-12-24 16:25", att: "待預約" },
-      { time: "2026-12-28 17:00", att: "待預約" },
-      { time: "2026-12-29 17:00", att: "待預約" },
-      { time: "2026-12-31 16:25", att: "待預約" },
-      { time: "2027-01-04 17:00", att: "待預約" },
-      { time: "2027-01-05 17:00", att: "待預約" },
-      { time: "2027-01-07 16:25", att: "待預約" },
-      { time: "2027-01-11 17:00", att: "待預約" },
-      { time: "2027-01-12 17:00", att: "待預約" },
-      { time: "2027-01-14 16:25", att: "待預約" },
-      { time: "2027-01-18 17:00", att: "待預約" },
-      { time: "2027-01-19 17:00", att: "待預約" },
-      { time: "2027-01-21 16:25", att: "待預約" },
-      { time: "2027-01-25 17:00", att: "待預約" }
+      { time: "2026-12-10 16:25", att: "Upcoming" },
+      { time: "2026-12-14 17:00", att: "Upcoming" },
+      { time: "2026-12-15 17:00", att: "Upcoming" },
+      { time: "2026-12-17 16:25", att: "Upcoming" },
+      { time: "2026-12-21 17:00", att: "Upcoming" },
+      { time: "2026-12-22 17:00", att: "Upcoming" },
+      { time: "2026-12-24 16:25", att: "Upcoming" },
+      { time: "2026-12-28 17:00", att: "Upcoming" },
+      { time: "2026-12-29 17:00", att: "Upcoming" },
+      { time: "2026-12-31 16:25", att: "Upcoming" },
+      { time: "2027-01-04 17:00", att: "Upcoming" },
+      { time: "2027-01-05 17:00", att: "Upcoming" },
+      { time: "2027-01-07 16:25", att: "Upcoming" },
+      { time: "2027-01-11 17:00", att: "Upcoming" },
+      { time: "2027-01-12 17:00", att: "Upcoming" },
+      { time: "2027-01-14 16:25", att: "Upcoming" },
+      { time: "2027-01-18 17:00", att: "Upcoming" },
+      { time: "2027-01-19 17:00", att: "Upcoming" },
+      { time: "2027-01-21 16:25", att: "Upcoming" },
+      { time: "2027-01-25 17:00", att: "Upcoming" }
     ]
   },
   "Kate": {
@@ -433,7 +433,7 @@ function downloadSummary() {
     if (s.nextTerm) s.nextTerm.forEach(r => { csv += `${name},Next Term,${fmt(r.time)},${s.points},${r.att}\n`; });
     if (s.futureTerm) s.futureTerm.forEach(r => { csv += `${name},Future Term,${fmt(r.time)},${s.points},${r.att}\n`; });
   });
-  csv += "\n共用點數卡,,總剩餘,202\n舊卡,,使用量,500 / 500（已用完）\n新卡,,使用量,298 / 500（剩202）\n";
+  csv += "\n共用點數卡,,總剩餘,82\n舊卡,,使用量,500 / 500（已用完）\n新卡,,使用量,418 / 500（剩82）\n";
   const blob = new Blob(["\uFEFF"+csv], {type:"text/csv;charset=utf-8;"});
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
