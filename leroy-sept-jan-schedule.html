@@ -891,7 +891,7 @@ const exceptions = {
   },
   "2026-12-10": {
     additions: [
-      { time: "21:00–21:20", name: "Haru", tag: "FREE TRIAL" },
+      { time: "21:00–21:20", name: "Haru", tag: "FREE TRIAL", banner: "FREE TRIAL CLASS :" },
     ],
   },
   "2026-12-12": {
@@ -1004,7 +1004,9 @@ renderTrials();
   if (!el || typeof exceptions === "undefined") return;
   var days = ["\u65E5","\u4E00","\u4E8C","\u4E09","\u56DB","\u4E94","\u516D"];
   var html = "";
+  var todayISO = isoDate(new Date());
   Object.keys(exceptions).sort().forEach(function(date){
+    if (date < todayISO) return; // finished days drop off the banner automatically
     var exc = exceptions[date];
     if (!exc.additions) return;
     exc.additions.forEach(function(a){
