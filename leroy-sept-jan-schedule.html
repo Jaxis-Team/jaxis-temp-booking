@@ -756,6 +756,11 @@ const trialInfo = {
     "Age: 9",
     "Learnt English: over 1 year",
   ],
+  "Celine": [
+    "FREE trial — 20 mins max",
+    "Age: 9",
+    "Learnt English: over 1 year",
+  ],
   "Theo": [
     "FREE trial — 20 mins max",
     "Age: 7",
@@ -801,6 +806,7 @@ const trials = [
   { date: "2026-10-30", time: "20:30–21:00", name: "Lesley" },
   { date: "2026-12-09", time: "20:30–20:50", name: "Apple" },
   { date: "2026-12-13", time: "10:10–10:30", name: "Theo" },
+  { date: "2026-12-14", time: "21:00–21:20", name: "Celine" },
   { date: "2026-12-15", time: "21:00–21:20", name: "Nate" },
   { date: "2026-12-20", time: "10:30–10:50", name: "Henry" },
   { date: "2026-12-10", time: "21:00–21:20", name: "Haru" },
@@ -925,6 +931,11 @@ const exceptions = {
       { time: "10:30–10:50", name: "Henry", tag: "FREE TRIAL" },
     ],
   },
+  "2026-12-14": {
+    additions: [
+      { time: "21:00–21:20", name: "Celine", tag: "FREE TRIAL" },
+    ],
+  },
   "2026-12-15": {
     "Jasper": { type: "cancel" },
     additions: [
@@ -1030,11 +1041,26 @@ renderTrials();
     if (date < todayISO) return; // finished days drop off the banner automatically
     var exc = exceptions[date];
     if (!exc.additions) return;
+    var d = new Date(date + "T00:00:00");
+    var label = (d.getMonth()+1) + "/" + d.getDate() + "\uFF08" + days[d.getDay()] + "\uFF09";
+    var trials = exc.additions.filter(function(a){ return a.tag && /TRIAL/.test(a.tag); });
+    var trialDone = false;
     exc.additions.forEach(function(a){
-      var trialTag = a.tag && /TRIAL/.test(a.tag) ? a.tag + " CLASS :" : "";
+      var isTrial = a.tag && /TRIAL/.test(a.tag);
+      if (isTrial) {
+        if (trialDone) return;
+        trialDone = true;
+        if (trials.length > 1) {
+          // several trials on one day share a single banner covering the whole span
+          var starts = trials.map(function(t){ return t.time.split("\u2013")[0]; }).sort();
+          var ends = trials.map(function(t){ return t.time.split("\u2013")[1]; }).sort();
+          var names = trials.map(function(t){ return t.name + " (" + (/PAID/.test(t.tag) ? "paid" : "free") + ")"; }).join(" \u00B7 ");
+          html += "<div class=\"makeup-banner\">\u2757 TRIAL CLASSES : " + label + " " + starts[0] + "\u2013" + ends[ends.length-1] + " \u2014 " + names + "</div>";
+          return;
+        }
+      }
+      var trialTag = isTrial ? a.tag + " CLASS :" : "";
       if (!a.makeup && !a.meeting && !a.banner && !trialTag) return;
-      var d = new Date(date + "T00:00:00");
-      var label = (d.getMonth()+1) + "/" + d.getDate() + "\uFF08" + days[d.getDay()] + "\uFF09";
       html += "<div class=\"makeup-banner\">\u2757 " + (a.banner ? a.banner : trialTag ? trialTag : a.meeting ? "MEETING :" : "MAKEUP CLASS \u88DC\u8AB2:") + " " + label + " " + a.time + " \u2014 " + a.name + "</div>";
     });
   });
