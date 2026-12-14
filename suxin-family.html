@@ -434,8 +434,7 @@ function downloadSummary() {
     if (s.nextTerm) s.nextTerm.forEach(r => { csv += `${name},Next Term,${fmt(r.time)},${s.points},${r.att}\n`; });
     if (s.futureTerm) s.futureTerm.forEach(r => { csv += `${name},Future Term,${fmt(r.time)},${s.points},${r.att}\n`; });
   });
-  csv += "\n共用點數卡,,總剩餘,110\n舊卡,,使用量,500 / 500（已用完）\n舊卡②,,使用量,500 / 500（已用完）
-新卡,,使用量,472 / 500（剩110）\n";
+  csv += "\n共用點數卡,,總剩餘,110\n舊卡①,,使用量,500 / 500（已用完）\n舊卡②,,使用量,500 / 500（已用完）\n新卡,,使用量,472 / 500（剩110）\n";
   const blob = new Blob(["\uFEFF"+csv], {type:"text/csv;charset=utf-8;"});
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
