@@ -955,6 +955,10 @@ const exceptions = {
   },
   "2026-12-16": {
     "Win win": { type: "cancel" },
+    additions: [
+      { time: "20:30", name: "Live story", banner: "LIVE STORY :", bannerOnly: true },
+      { time: "21:00", name: "Zoe dad", meeting: true, banner: "MEETING :", green: true },
+    ],
   },
   "2026-12-17": {
     "Jasper": { type: "cancel" },
@@ -1072,7 +1076,7 @@ renderTrials();
       }
       var trialTag = isTrial ? a.tag + " CLASS :" : "";
       if (!a.makeup && !a.meeting && !a.banner && !trialTag) return;
-      html += "<div class=\"makeup-banner\">\u2757 " + (a.banner ? a.banner : trialTag ? trialTag : a.meeting ? "MEETING :" : "MAKEUP CLASS \u88DC\u8AB2:") + " " + label + " " + a.time + " \u2014 " + a.name + "</div>";
+      html += "<div class=\"" + (a.green ? "trial-banner" : "makeup-banner") + "\">\u2757 " + (a.banner ? a.banner : trialTag ? trialTag : a.meeting ? "MEETING :" : "MAKEUP CLASS \u88DC\u8AB2:") + " " + label + " " + a.time + (a.bannerOnly ? "" : " \u2014 " + a.name) + "</div>";
     });
   });
   html += "<div class=\"trial-banner\">multiple WEEKENDS TRIALS</div>";
