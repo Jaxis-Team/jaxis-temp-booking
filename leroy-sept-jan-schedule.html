@@ -954,7 +954,7 @@ const exceptions = {
     ],
   },
   "2026-12-16": {
-    "Ray": { type: "moved", newTime: "13:45" },
+    "Ray": { type: "moved", newTime: "13:45", banner: "TIME CHANGE :", green: true },
     "Win win": { type: "cancel" },
     additions: [
       { time: "20:30", name: "Live story", banner: "LIVE STORY :", bannerOnly: true },
@@ -1057,9 +1057,16 @@ renderTrials();
   Object.keys(exceptions).sort().forEach(function(date){
     if (date < todayISO) return; // finished days drop off the banner automatically
     var exc = exceptions[date];
-    if (!exc.additions) return;
+    exc.additions = exc.additions || [];
     var d = new Date(date + "T00:00:00");
     var label = (d.getMonth()+1) + "/" + d.getDate() + "\uFF08" + days[d.getDay()] + "\uFF09";
+    // time-change banners: any "moved" entry that carries a banner label
+    Object.keys(exc).forEach(function(k){
+      var m = exc[k];
+      if (k !== "additions" && m && m.type === "moved" && m.banner) {
+        html += "<div class=\"" + (m.green ? "trial-banner" : "makeup-banner") + "\">\u2757 " + m.banner + " " + label + " " + k + " \u2192 " + m.newTime + "</div>";
+      }
+    });
     var trials = exc.additions.filter(function(a){ return a.tag && /TRIAL/.test(a.tag); });
     var trialDone = false;
     exc.additions.forEach(function(a){
