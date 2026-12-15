@@ -591,6 +591,10 @@ function showDay(dayIndex) {
   if (!dayHasSlot && !(dayExceptions.additions && dayExceptions.additions.length)) html += `<div class="wk-empty">No classes</div>`;
   if (dayExceptions.additions) {
     dayExceptions.additions.forEach(add => {
+      if (add.cancelled) {
+        html += `<div class="slot-row"><span class="slot-time">${add.time}</span><span class="wk-slot-name cancelled">${add.name}</span><span class="wk-tag cancel">CANCELLED</span></div>`;
+        return;
+      }
       html += `<div class="slot-row"><span class="slot-time">${add.time}</span><button class="name-btn" style="width:auto; padding:6px 12px;" onclick="openModal('${add.name.replace(/'/g,"\\'")}','${add.time}','${daysAll[dayIndex]}', null, '${iso}')">${add.name}</button><span class="wk-tag ${(add.makeup||add.meeting)?"makeup":"moved"}">${add.tag || (add.makeup?"補課":add.meeting?"MEETING":"ADDED")}</span></div>`;
     });
   }
@@ -817,7 +821,6 @@ const trials = [
   { date: "2026-12-12", time: "11:25–11:45", name: "Ola" },
   { date: "2026-12-13", time: "10:10–10:30", name: "Theo" },
   { date: "2026-12-14", time: "21:00–21:20", name: "Celine" },
-  { date: "2026-12-15", time: "21:00–21:20", name: "Nate" },
   { date: "2026-12-20", time: "10:30–10:50", name: "Henry" },
   { date: "2026-12-10", time: "21:00–21:20", name: "Haru" },
   { date: "2026-12-13", time: "10:35–11:05", name: "Jeremy" },
@@ -950,7 +953,7 @@ const exceptions = {
   "2026-12-15": {
     "Jasper": { type: "cancel" },
     additions: [
-      { time: "21:00–21:20", name: "Nate", tag: "FREE TRIAL" },
+      { time: "21:00–21:20", name: "Nate", tag: "FREE TRIAL", cancelled: true },
     ],
   },
   "2026-12-16": {
@@ -1009,6 +1012,11 @@ function renderWeek(offsetWeeks, containerId) {
     // otherwise-open slot) that aren't part of the recurring template.
     if (dayExceptions.additions) {
       dayExceptions.additions.forEach(add => {
+        if (add.cancelled) {
+          html += `<div class="wk-slot"><span class="wk-slot-time">${add.time}</span>
+          <span class="wk-slot-name cancelled">${add.name}</span><span class="wk-tag cancel">CANCELLED</span></div>`;
+          return;
+        }
         const nameEl = trialInfo[add.name]
           ? `<button class="name-btn" style="width:auto; padding:3px 8px;" onclick="openModal('${add.name.replace(/'/g,"\\'")}','${add.time}','${daysAll[i]}', null, '${iso}')">${add.name}</button>`
           : `<span class="wk-slot-name">${add.name}</span>`;
@@ -1067,9 +1075,13 @@ renderTrials();
         html += "<div class=\"" + (m.green ? "trial-banner" : "makeup-banner") + "\">\u2757 " + m.banner + " " + label + " " + k + " \u2192 " + m.newTime + "</div>";
       }
     });
-    var trials = exc.additions.filter(function(a){ return a.tag && /TRIAL/.test(a.tag); });
+    var trials = exc.additions.filter(function(a){ return a.tag && /TRIAL/.test(a.tag) && !a.cancelled; });
     var trialDone = false;
     exc.additions.forEach(function(a){
+      if (a.cancelled) {
+        html += "<div class=\"makeup-banner\">\u2757 CANCELLED : " + (a.tag ? a.tag + " CLASS " : "") + label + " " + a.time + " \u2014 " + a.name + "</div>";
+        return;
+      }
       var isTrial = a.tag && /TRIAL/.test(a.tag);
       if (isTrial) {
         if (trialDone) return;
