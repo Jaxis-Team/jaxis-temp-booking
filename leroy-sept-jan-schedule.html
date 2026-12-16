@@ -213,7 +213,7 @@ const zoomLinks = {
   },
 };
 
-const allNames = ["Hannah","Jasper","AL","Ruby","Ray","Dorothy","Isla",
+const allNames = ["Hannah","Jasper","AL","Ruby","Ray","Dorothy",
   "Chih","SS1","A","B","C","D","SS2","Baby Class","Ally Lu","TRIAL CLASS","Parents","LIVE STORY"];
 
 const zoomGrid = document.getElementById('zoomGrid');
@@ -222,7 +222,7 @@ allNames.forEach(name => {
   const el = document.createElement(link ? 'a' : 'div');
   el.className = 'zoom-btn ' + (link ? 'has-link' : 'no-link');
   // AL, Ariel and Kate share one Zoom room, so they share one button
-  const label = name === 'AL' ? 'AL / Ariel / Kate' : name === 'Jasper' ? 'Jasper / Win win' : name; // Jasper and Win win share one room
+  const label = name === 'AL' ? 'AL / Ariel / Kate' : name === 'Jasper' ? 'Jasper / Win win' : name === 'Hannah' ? 'Hannah / Isla' : name; // AL/Ariel/Kate, Jasper/Win win and Hannah/Isla each share one room
   el.textContent = label + (link ? '' : ' (no link)');
   if (link) { el.href = link; el.target = '_blank'; }
   zoomGrid.appendChild(el);
