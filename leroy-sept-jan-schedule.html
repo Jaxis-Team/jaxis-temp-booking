@@ -377,8 +377,22 @@ function formatRoster(list, filterDay) {
 const lessonPlans = {
   "Baby Class": [
     { week: "W1 · Term 18 (9/1–9/3)", topic: "Phonics — Short Vowel A_E", active: false },
-    { week: "W2 · Term 18 — Mon", topic: "Phonics — EA", days: ["Monday"], active: true },
-    { week: "W2 · Term 18 — Thu", topic: "Phonics — Long E", days: ["Thursday"], active: true }
+    { week: "W2 · Term 18 — Mon", topic: "Phonics — EA", days: ["Monday"], active: false },
+    { week: "W2 · Term 18 — Thu", topic: "Phonics — Long E", days: ["Thursday"], active: false },
+    // Dec–Jan plan (Mon & Thu). Each entry is scoped to its own week (Mon–Sun) so the right topic
+    // shows automatically on the right date, and the Recurring Template rolls over each Monday.
+    { week: "Mon 12/14 · Term 18", topic: "Clothing U1", days: ["Monday"], active: true, fromDate: "2026-12-14", untilDate: "2026-12-21" },
+    { week: "Thu 12/17 · Term 18", topic: "Clothing U1", days: ["Thursday"], active: true, fromDate: "2026-12-14", untilDate: "2026-12-21" },
+    { week: "Mon 12/21 · Term 18", topic: "Clothing U1 Review + START U2", days: ["Monday"], active: true, fromDate: "2026-12-21", untilDate: "2026-12-28" },
+    { week: "Thu 12/24 · Term 18", topic: "Clothing U2", days: ["Thursday"], active: true, fromDate: "2026-12-21", untilDate: "2026-12-28" },
+    { week: "Mon 12/28 · Term 18", topic: "Clothing U2", days: ["Monday"], active: true, fromDate: "2026-12-28", untilDate: "2027-01-04" },
+    { week: "Thu 12/31 · Term 18", topic: "Clothing U2 Review", days: ["Thursday"], active: true, fromDate: "2026-12-28", untilDate: "2027-01-04" },
+    { week: "Mon 1/4 · Term 18", topic: "Clothing U3", days: ["Monday"], active: true, fromDate: "2027-01-04", untilDate: "2027-01-11" },
+    { week: "Thu 1/7 · Term 18", topic: "Clothing U3", days: ["Thursday"], active: true, fromDate: "2027-01-04", untilDate: "2027-01-11" },
+    { week: "Mon 1/11 · Term 18", topic: "Clothing U3 Review", days: ["Monday"], active: true, fromDate: "2027-01-11", untilDate: "2027-01-18" },
+    { week: "Thu 1/14 · Term 18", topic: "BIG REVIEW — Pet 1–2 + Clothing 1–3", days: ["Thursday"], active: true, fromDate: "2027-01-11", untilDate: "2027-01-18" },
+    { week: "Mon 1/18 · Term 18", topic: "BIG REVIEW — Pet 1–2 + Clothing 1–3", days: ["Monday"], active: true, fromDate: "2027-01-18", untilDate: "2027-01-25" },
+    { week: "Thu 1/21 · Term 18", topic: "BIG REVIEW — Pet 1–2 + Clothing 1–3", days: ["Thursday"], active: true, fromDate: "2027-01-18", untilDate: "2027-01-25" }
   ],
   "SS1": [
     { week: "W1 · Term 18 (9/1–9/3)", topic: "Money & Number Unit 1 — Basic sentences", note: "Go slow — new students in class", active: false },
