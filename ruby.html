@@ -126,7 +126,7 @@
   <div class="card">
     <h2>Points Balance</h2>
     <div class="points-row">
-      <div class="points-num" id="ptsRemaining">400</div>
+      <div class="points-num" id="ptsRemaining">280</div>
       <div class="points-label">points remaining<br>(all passes combined)</div>
     </div>
     <div class="meta">6 points per class</div>
@@ -178,8 +178,7 @@
   </div>
 
   <div class="card">
-    <h2>Term 5 (20 classes) — 待預約, starts 12/14, Mon/Wed/Thu 13:10</h2>
-    <p class="note">待預約 = 尚未正式預約，確認後才會預約並扣點（20堂 × 6點 = 120點）。</p>
+    <h2>Term 5 (20 classes) — starts 12/14, Mon/Wed/Thu 13:10</h2>
     <table id="term5Table">
       <thead><tr><th>#</th><th>Date</th><th>Time</th><th>Status</th></tr></thead>
       <tbody></tbody>
@@ -187,7 +186,7 @@
     <button class="dl-btn" onclick="downloadSummary()">Download points + schedule (CSV)</button>
   </div>
 
-  <footer>Internal manual tracking tool — not connected to any live booking platform.<br>Last updated: 2026-12-10</footer>
+  <footer>Internal manual tracking tool — not connected to any live booking platform.<br>Last updated: 2026-12-16</footer>
 </div>
 
 <script>
@@ -221,32 +220,31 @@ const term4 = [
 ];
 
 const term5 = [
-  ["2026-12-14","13:10","待預約"],
-  ["2026-12-16","13:10","待預約"],
-  ["2026-12-17","13:10","待預約"],
-  ["2026-12-21","13:10","待預約"],
-  ["2026-12-24","13:10","待預約"],
-  ["2026-12-28","13:10","待預約"],
-  ["2026-12-30","13:10","待預約"],
-  ["2026-12-31","13:10","待預約"],
-  ["2027-01-04","13:10","待預約"],
-  ["2027-01-06","13:10","待預約"],
-  ["2027-01-07","13:10","待預約"],
-  ["2027-01-11","13:10","待預約"],
-  ["2027-01-13","13:10","待預約"],
-  ["2027-01-14","13:10","待預約"],
-  ["2027-01-18","13:10","待預約"],
-  ["2027-01-20","13:10","待預約"],
-  ["2027-01-21","13:10","待預約"],
-  ["2027-01-25","13:10","待預約"],
-  ["2027-01-27","13:10","待預約"],
-  ["2027-01-28","13:10","待預約"]
+  ["2026-12-14","13:10","Upcoming"],
+  ["2026-12-16","13:10","Upcoming"],
+  ["2026-12-17","13:10","Upcoming"],
+  ["2026-12-21","13:10","Upcoming"],
+  ["2026-12-24","13:10","Upcoming"],
+  ["2026-12-28","13:10","Upcoming"],
+  ["2026-12-30","13:10","Upcoming"],
+  ["2026-12-31","13:10","Upcoming"],
+  ["2027-01-04","13:10","Upcoming"],
+  ["2027-01-06","13:10","Upcoming"],
+  ["2027-01-07","13:10","Upcoming"],
+  ["2027-01-11","13:10","Upcoming"],
+  ["2027-01-13","13:10","Upcoming"],
+  ["2027-01-14","13:10","Upcoming"],
+  ["2027-01-18","13:10","Upcoming"],
+  ["2027-01-20","13:10","Upcoming"],
+  ["2027-01-21","13:10","Upcoming"],
+  ["2027-01-25","13:10","Upcoming"],
+  ["2027-01-27","13:10","Upcoming"],
+  ["2027-01-28","13:10","Upcoming"]
 ];
 
 function tagClass(status){
   if(status === "Yes") return "yes";
   if(status === "待補課") return "pending";
-  if(status === "待預約") return "tobook";
   if(status.startsWith("Makeup")) return "makeup-confirmed";
   return "upcoming";
 }
@@ -275,7 +273,7 @@ fillTable("term5Table", term5);
 
 function downloadSummary(){
   let csv = "Ruby - Points & Schedule Summary\n";
-  csv += "Points Remaining (all passes combined),400\n\n";
+  csv += "Points Remaining (all passes combined),280\n\n";
   csv += "Old Term (leftover)\n#,Date,Time,Status\n";
   oldTerm.forEach((row,i)=>{ csv += `${i+1},${row[0]},${row[1]},${row[2]}\n`; });
   csv += "\nTerm 2\n#,Date,Time,Status\n";
@@ -284,7 +282,7 @@ function downloadSummary(){
   term3.forEach((row,i)=>{ csv += `${i+1},${row[0]},${row[1]},${row[2]}\n`; });
   csv += "\nTerm 4\n#,Date,Time,Status\n";
   term4.forEach((row,i)=>{ csv += `${i+1},${row[0]},${row[1]},${row[2]}\n`; });
-  csv += "\nTerm 5 (待預約 - not booked yet, no points deducted)\n#,Date,Time,Status\n";
+  csv += "\nTerm 5\n#,Date,Time,Status\n";
   term5.forEach((row,i)=>{ csv += `${i+1},${row[0]},${row[1]},${row[2]}\n`; });
 
   const blob = new Blob([csv], {type:"text/csv;charset=utf-8;"});
