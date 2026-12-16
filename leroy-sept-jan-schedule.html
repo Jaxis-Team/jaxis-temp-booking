@@ -32,6 +32,11 @@
 
   .zoom-section { background: #fff; border-radius: 14px; padding: 16px; margin-bottom: 20px;
     box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+  .zoom-dropdown > summary { cursor: pointer; list-style: none; margin-bottom: 0; display: flex; align-items: center; justify-content: space-between; }
+  .zoom-dropdown > summary::-webkit-details-marker { display: none; }
+  .zoom-dropdown > summary::after { content: "▾"; font-size: 14px; transition: transform .15s; }
+  .zoom-dropdown[open] > summary::after { transform: rotate(180deg); }
+  .zoom-dropdown[open] > summary { margin-bottom: 10px; }
   .zoom-title { font-size: 13px; font-weight: 700; color: #0c447c; margin-bottom: 10px; }
   .zoom-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; }
   .zoom-btn {
@@ -143,10 +148,10 @@
     <button class="view-btn" onclick="setView('nextweek')">🗓 Next Week</button>
   </div>
 
-  <div class="zoom-section">
-    <div class="zoom-title">🔗 Quick Zoom Access</div>
+  <details class="zoom-section zoom-dropdown">
+    <summary class="zoom-title">🔗 Quick Zoom Access</summary>
     <div class="zoom-grid" id="zoomGrid"></div>
-  </div>
+  </details>
 
   <div class="zoom-section" id="trialsSection" style="display:none;">
     <div class="zoom-title">🆕 Upcoming Trial Classes</div>
@@ -560,18 +565,21 @@ function renderGrid() {
   document.getElementById('gridView').innerHTML = html;
 }
 
+function todayIndex() { return (new Date().getDay() + 6) % 7; } // Mon=0 … Sun=6
+
 function renderDayView() {
+  const startIdx = todayIndex();
   let btnHtml = '<div class="day-buttons">';
   const monday = getMonday(0);
   daysAll.forEach((d, i) => {
     const dt = new Date(monday);
     dt.setDate(monday.getDate() + i);
     const dateLabel = dt.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
-    btnHtml += `<button class="day-btn ${i===0?'active':''}" onclick="showDay(${i})">${d.slice(0,3)}<br><span style="font-size:9px; opacity:0.75;">${dateLabel}</span></button>`;
+    btnHtml += `<button class="day-btn ${i===startIdx?'active':''}" onclick="showDay(${i})">${d.slice(0,3)}<br><span style="font-size:9px; opacity:0.75;">${dateLabel}</span></button>`;
   });
   btnHtml += '</div><div id="dayCard"></div>';
   document.getElementById('dayView').innerHTML = btnHtml;
-  showDay(0);
+  showDay(startIdx);
 }
 
 function showDay(dayIndex) {
@@ -698,6 +706,7 @@ function setView(view) {
   document.getElementById('dayView').style.display = view === 'day' ? 'block' : 'none';
   document.getElementById('thisWeekView').style.display = view === 'thisweek' ? 'block' : 'none';
   document.getElementById('nextWeekView').style.display = view === 'nextweek' ? 'block' : 'none';
+  if (view === 'day') showDay(todayIndex()); // always open on today's tab
   if (view === 'thisweek') renderWeek(0, 'thisWeekView');
   if (view === 'nextweek') renderWeek(1, 'nextWeekView');
 }
