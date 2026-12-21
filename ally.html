@@ -46,6 +46,11 @@
   .tag.today{background:#FFF3C4; color:#7A5A00;}
   .dl-btn{font-size:13px; font-weight:700; color:#fff; background:var(--pay); border:none;
     padding:11px 18px; border-radius:7px; cursor:pointer; margin-top:14px;}
+  details > summary{cursor:pointer; list-style:none; display:flex; align-items:center; gap:8px;}
+  details > summary::-webkit-details-marker{display:none;}
+  details > summary::before{content:"▸"; color:#9A9384; font-size:13px; transition:transform .15s;}
+  details[open] > summary::before{content:"▾";}
+  .sum-h2{font-size:15px; text-transform:uppercase; letter-spacing:.06em; color:#6B6456; font-weight:600;}
   footer{font-size:11px; color:#9A9384; margin-top:22px; text-align:center;}
   .zoom-btn-full{display:block; width:100%; text-align:center; text-decoration:none; background:#2D8CFF; color:#fff;
     padding:13px; border-radius:10px; font-size:15px; font-weight:700; margin-bottom:12px;}
@@ -113,17 +118,21 @@
   </div>
 
   <div class="card">
-    <h2>本期課程 — 每週二 20:30（20 堂）</h2>
-    <table id="termTable">
-      <thead><tr><th>#</th><th>Date</th><th>Time</th><th>Status</th><th>備註</th></tr></thead>
-      <tbody></tbody>
-    </table>
-    <button class="dl-btn" onclick="downloadSummary()">Download points + schedule (CSV)</button>
+    <details>
+      <summary><span class="sum-h2">上一期課程 — 每週二 20:30（20 堂）</span></summary>
+      <div style="margin-top:14px;">
+        <table id="termTable">
+          <thead><tr><th>#</th><th>Date</th><th>Time</th><th>Status</th><th>備註</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <button class="dl-btn" onclick="downloadSummary()">Download points + schedule (CSV)</button>
+      </div>
+    </details>
   </div>
 
   <div class="card">
-    <h2>下一期課程 — 每週二 20:30（22 堂 · 已預約）</h2>
-    <div class="meta" style="margin:-6px 0 12px;">✅ 120點課卡已於 <b>2026-10-15</b> 購買，以下 20 堂已完成預約。春節週 2027-02-16 已跳過。</div>
+    <h2>本期課程 — 每週二 20:30（22 堂 · 已預約）</h2>
+    <div class="meta" style="margin:-6px 0 12px;">✅ 120點課卡已於 <b>2026-10-15</b> 購買，以下 22 堂已完成預約。春節週 2027-02-16 已跳過。</div>
     <table id="nextTable">
       <thead><tr><th>#</th><th>Date</th><th>Time</th><th>Status</th><th>備註</th></tr></thead>
       <tbody></tbody>
