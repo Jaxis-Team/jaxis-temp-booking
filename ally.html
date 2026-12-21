@@ -40,6 +40,7 @@
   .tag{display:inline-block; font-size:11px; padding:2px 9px; border-radius:99px;}
   .tag.yes{background:var(--yes-bg); color:var(--yes-txt);}
   .tag.upcoming{background:#EFE9DC; color:#8A6A3D;}
+  .tag.cancelled{background:#F2E3E6;color:#8A3340;text-decoration:line-through;}
   .tag.off{background:#EDE7F6; color:#5B3F8A;}
   .tag.mk{background:#DCEAF7; color:#1A5FA8;}
   .tag.pending{background:#F0EDE6;color:#8A8277;}
@@ -180,7 +181,7 @@ const nextTerm = [
   ["2026-12-01","20:30","Yes",""],
   ["2026-12-08","20:30","Yes",""],
   ["2026-12-15","20:30","Yes",""],
-  ["2026-12-22","20:30","Upcoming","老師請假"],
+  ["2026-12-22","20:30","Cancelled","老師請假"],
   ["2026-12-29","20:30","Upcoming",""],
   ["2027-01-05","20:30","Upcoming",""],
   ["2027-01-12","20:30","Upcoming",""],
@@ -199,6 +200,7 @@ const MAKEUP_FORM="https://docs.google.com/forms/d/1WT4dLtC7vDA-d0vtCzwMAeuwIaJ9
 
 function statusCell(s){
   if(s==="待補課") return `<a href="${MAKEUP_FORM}" target="_blank" class="tag" style="background:#B02234;color:#fff;text-decoration:none;">補課去 →</a>`;
+  if(s==="Cancelled") return `<span class="tag cancelled">Cancelled</span>`;
   if(s==="老師休假週") return `<span class="tag off">老師休假週</span>`;
   if(s==="請假") return `<span class="tag mk">請假</span>`;
   if(s==="今天") return `<span class="tag today">今天</span>`;
