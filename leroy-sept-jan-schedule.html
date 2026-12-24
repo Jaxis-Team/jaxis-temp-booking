@@ -126,6 +126,7 @@
   .wk-tag.moved { background: #fff3cd; color: #7a5200; }
   .wk-tag.makeup { background: #B02234; color: #fff; font-weight: bold; }
   .day-note { background: #fff8e1; border-left: 4px solid #f0b429; color: #6b4e00; border-radius: 6px; padding: 8px 10px; font-size: 12px; line-height: 1.5; margin: 6px 0; }
+  .no-class-box { background: #fdecea; border: 2px solid #d93025; color: #b3261e; font-weight: 800; letter-spacing: .5px; text-align: center; border-radius: 8px; padding: 14px 8px; margin: 8px 0; font-size: 14px; }
   .wk-empty { color: #ccc; font-size: 11px; font-style: italic; padding: 10px 0; text-align: center; }
 
   .footer { text-align: center; font-size: 11px; color: #a0acbb; margin-top: 20px; }
@@ -601,6 +602,7 @@ function showDay(dayIndex) {
   let html = `<div class="day-card"><div class="day-title">${dateLabel}</div>`;
   if (dayExceptions.note) html += `<div class="day-note">📝 ${dayExceptions.note}</div>`;
   let dayHasSlot = false;
+  if (dayExceptions.noClass) { html += `<div class="no-class-box">NO CLASS</div></div>`; document.getElementById('dayCard').innerHTML = html; return; }
   gridFor(iso).forEach(row => {
     const [time0, cells] = row;
     const time = shiftRange(time0, tzShift);
@@ -1000,6 +1002,12 @@ const exceptions = {
       { time: "10:30–10:50", name: "Henry", tag: "FREE TRIAL" },
     ],
   },
+  // Germany trip: Leroy's days off
+  "2026-12-22": { noClass: true },
+  "2026-12-23": { noClass: true },
+  "2026-12-24": {
+    Chih: { type: "cancel" },
+  },
   "2026-12-14": {
     additions: [
       { time: "21:00–21:20", name: "Celine", tag: "FREE TRIAL" },
@@ -1046,6 +1054,7 @@ function renderWeek(offsetWeeks, containerId) {
     if (dayExceptions.note) html += `<div class="day-note">📝 ${dayExceptions.note}</div>`;
 
     let hasSlot = false;
+    if (dayExceptions.noClass) { html += `<div class="no-class-box" style="font-size:12px; padding:10px 4px;">NO CLASS</div></div>`; continue; }
     gridFor(iso).forEach(row => {
       const [time, cells] = row;
       if (cells === "BREAK") return;
