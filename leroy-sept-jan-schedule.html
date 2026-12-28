@@ -127,6 +127,10 @@
   .wk-tag.makeup { background: #B02234; color: #fff; font-weight: bold; }
   .day-note { background: #fff8e1; border-left: 4px solid #f0b429; color: #6b4e00; border-radius: 6px; padding: 8px 10px; font-size: 12px; line-height: 1.5; margin: 6px 0; }
   .no-class-box { background: #fdecea; border: 2px solid #d93025; color: #b3261e; font-weight: 800; letter-spacing: .5px; text-align: center; border-radius: 8px; padding: 14px 8px; margin: 8px 0; font-size: 14px; }
+  .lp-note { background: #fff; border: 1px solid #d7e3f1; border-left: 5px solid #0c447c; border-radius: 10px; padding: 12px 14px; margin: 0 0 10px; box-shadow: 0 1px 3px rgba(12,68,124,.08); }
+  .lp-date { font-size: 12px; font-weight: 800; color: #0c447c; letter-spacing: .3px; margin-bottom: 4px; }
+  .lp-text { font-size: 14px; color: #1a2634; line-height: 1.5; font-weight: 600; }
+  .lp-sub { font-size: 12px; color: #6b7a8d; margin-top: 4px; line-height: 1.5; }
   .wk-empty { color: #ccc; font-size: 11px; font-style: italic; padding: 10px 0; text-align: center; }
 
   .footer { text-align: center; font-size: 11px; color: #a0acbb; margin-top: 20px; }
@@ -147,6 +151,7 @@
     <button class="view-btn" onclick="setView('day')">📅 Day by Day</button>
     <button class="view-btn" onclick="setView('thisweek')">🗓 This Week</button>
     <button class="view-btn" onclick="setView('nextweek')">🗓 Next Week</button>
+    <button class="view-btn" onclick="setView('lessonplan')">📝 Lesson Plan</button>
   </div>
 
   <details class="zoom-section zoom-dropdown">
@@ -163,6 +168,7 @@
   <div id="dayView" style="display:none;"></div>
   <div id="thisWeekView" style="display:none;"></div>
   <div id="nextWeekView" style="display:none;"></div>
+  <div id="lessonPlanView" style="display:none;"></div>
 
   <div class="footer">Tap any student/class name to view planning details (coming soon) · Schedule confirmed as of Aug 20, 2026</div>
 </div><div class="modal-overlay" id="modalOverlay">
@@ -720,6 +726,8 @@ function setView(view) {
   document.getElementById('dayView').style.display = view === 'day' ? 'block' : 'none';
   document.getElementById('thisWeekView').style.display = view === 'thisweek' ? 'block' : 'none';
   document.getElementById('nextWeekView').style.display = view === 'nextweek' ? 'block' : 'none';
+  document.getElementById('lessonPlanView').style.display = view === 'lessonplan' ? 'block' : 'none';
+  if (view === 'lessonplan') renderLessonPlan();
   if (view === 'day') showDay(todayIndex()); // always open on today's tab
   if (view === 'thisweek') renderWeek(0, 'thisWeekView');
   if (view === 'nextweek') renderWeek(1, 'nextWeekView');
@@ -1105,6 +1113,22 @@ function renderWeek(offsetWeeks, containerId) {
   }
   html += '</div>';
   document.getElementById(containerId).innerHTML = html;
+}
+
+// ===== Lesson Plan tab =====
+// One note = one box. Notes stay until Peggy asks to remove them. Newest at the bottom (in the order added).
+// Fields: date (bold heading, e.g. "12/28–12/31"), text (main line), sub (optional smaller line).
+const lessonNotes = [
+  { date: "12/28–12/31", text: "Finish Grammar Past Tense U1 + Half U2", sub: "(four days class as usual)" },
+];
+function renderLessonPlan() {
+  let html = '';
+  lessonNotes.forEach(n => {
+    html += `<div class="lp-note"><div class="lp-date">${n.date}</div><div class="lp-text">${n.text}</div>` +
+      (n.sub ? `<div class="lp-sub">${n.sub}</div>` : '') + `</div>`;
+  });
+  if (!lessonNotes.length) html = '<div class="wk-empty">No notes yet</div>';
+  document.getElementById('lessonPlanView').innerHTML = html;
 }
 
 function renderTrials() {
