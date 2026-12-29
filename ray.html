@@ -200,7 +200,7 @@
 
   <div class="card">
     <div class="term-head">
-      <h2>新學期 New Term</h2>
+      <h2>舊期 Old Term（7/8–9/9）</h2>
       <span class="tag new">20 堂</span>
     </div>
     <table>
@@ -211,7 +211,7 @@
 
   <div class="card">
     <div class="term-head">
-      <h2>新報名學期 New Term</h2>
+      <h2>舊期 Old Term（9/10–10/26）</h2>
       <span class="tag new">20 堂</span>
     </div>
     <table>
@@ -226,7 +226,7 @@
 
   <div class="card">
     <div class="term-head">
-      <h2>第四學期 New Term (Nov–Dec)</h2>
+      <h2>第四學期 舊期 Old Term (Nov–Dec)</h2>
       <span class="tag new">20 堂</span>
     </div>
     <table>
@@ -241,7 +241,7 @@
 
   <div class="card">
     <div class="term-head">
-      <h2>第五學期 New Term (Dec–Feb)</h2>
+      <h2>第五學期 本期 Current Term (Dec–Feb)</h2>
       <span class="tag new">20 堂</span>
     </div>
     <table>
@@ -391,5 +391,31 @@ function downloadCSV() {
 }
 </script>
 
+<script>
+(function(){
+  var RX=/Old Term|舊期|上學期|上一期/;
+  function apply(){
+    document.querySelectorAll('table').forEach(function(t){
+      if(t.closest('details'))return;
+      var card=t.parentElement;
+      while(card&&card!==document.body&&!card.querySelector('h1,h2,h3,h4,.section-badge'))card=card.parentElement;
+      if(!card||card===document.body||card.dataset.otDone)return;
+      card.dataset.otDone='1';
+      var head=card.querySelector('h1,h2,h3,h4,.section-badge');
+      if(!RX.test(head.textContent))return;
+      var top=head;while(top.parentElement!==card)top=top.parentElement;
+      top.classList.add('ot-head');
+      var ar=document.createElement('span');ar.textContent='\u25B6 ';head.insertBefore(ar,head.firstChild);
+      card.classList.add('ot-card','ot-closed');
+      top.addEventListener('click',function(){card.classList.toggle('ot-closed');ar.textContent=card.classList.contains('ot-closed')?'\u25B6 ':'\u25BC ';});
+    });
+  }
+  var st=document.createElement('style');
+  st.textContent='.ot-card.ot-closed>:not(.ot-head){display:none!important}.ot-head{cursor:pointer;user-select:none}.ot-card.ot-closed{opacity:.75}';
+  document.head.appendChild(st);
+  apply();window.addEventListener('load',apply);
+  new MutationObserver(function(){clearTimeout(window.__otT);window.__otT=setTimeout(apply,50);}).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
 </body>
 </html>
