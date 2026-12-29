@@ -97,22 +97,22 @@
 
   <div id="view-jasper">
     <div class="card">
-      <h2>本期課程 Current Term <span class="batch-tag">· 7/21 – 8/20</span></h2>
+      <h2>舊期課程 Old Term <span class="batch-tag">· 7/21 – 8/20</span></h2>
       <table><thead><tr><th>日期</th><th>星期</th><th>時段</th><th>狀態</th></tr></thead>
         <tbody id="tb-term"></tbody></table>
     </div>
     <div class="card">
-      <h2>新學期課程 New Term <span class="batch-tag">· 9/1 – 10/1 · booked 2026-08-03</span></h2>
+      <h2>舊期課程 Old Term <span class="batch-tag">· 9/1 – 10/1 · booked 2026-08-03</span></h2>
       <table><thead><tr><th>日期</th><th>星期</th><th>時段</th><th>狀態</th></tr></thead>
         <tbody id="tb-new"></tbody></table>
     </div>
     <div class="card">
-      <h2>下一期課程 Next Term <span class="batch-tag">· 10/15 – 11/17 · booked 2026-10-13</span></h2>
+      <h2>舊期課程 Old Term <span class="batch-tag">· 10/15 – 11/17 · booked 2026-10-13</span></h2>
       <table><thead><tr><th>日期</th><th>星期</th><th>時段</th><th>狀態</th></tr></thead>
         <tbody id="tb-next"></tbody></table>
     </div>
     <div class="card">
-      <h2>再下一期課程 Following Term <span class="batch-tag">· 11/19 – 12/22 · booked 2026-11-18</span></h2>
+      <h2>舊期課程 Old Term <span class="batch-tag">· 11/19 – 12/22 · booked 2026-11-18</span></h2>
       <table><thead><tr><th>日期</th><th>星期</th><th>時段</th><th>狀態</th></tr></thead>
         <tbody id="tb-next2"></tbody></table>
     </div>
@@ -129,7 +129,7 @@
       </tbody></table>
     </div>
     <div class="card">
-      <h2>新一期課程（10 堂） <span class="batch-tag">· 週二 14:00–15:00 ／ 週三 15:30–16:30 · 待預約</span></h2>
+      <h2>下一期課程 Next Term（10 堂） <span class="batch-tag">· 週二 14:00–15:00 ／ 週三 15:30–16:30 · 待預約</span></h2>
       <table><thead><tr><th>日期</th><th>星期</th><th>時間</th><th>狀態</th></tr></thead>
       <tbody>
         <tr><td>1/12</td><td>週二</td><td>14:00–15:00</td><td><span class="badge" style="background:#eee;color:#888">待預約</span></td></tr>
@@ -153,12 +153,12 @@
       <p style="font-size:14px;margin:4px 0;color:var(--muted)">團體班學費：<b style="color:var(--ink)">239 點</b>（已於 2026-09-02 扣點）</p>
     </div>
     <div class="card">
-      <h2>Win Win — 一對一新學期 <span class="batch-tag">· 9/2 – 11/4 · Wed 13:45–14:45</span></h2>
+      <h2>Win Win — 舊期 Old Term <span class="batch-tag">· 9/2 – 11/4 · Wed 13:45–14:45</span></h2>
       <table><thead><tr><th>日期</th><th>星期</th><th>時段</th><th>狀態</th></tr></thead>
         <tbody id="tb-ww"></tbody></table>
     </div>
     <div class="card">
-      <h2>Win Win — 下一期課程 Next Term <span class="batch-tag">· 11/11 – 1/13 · booked 2026-10-27</span></h2>
+      <h2>Win Win — 本期課程 Current Term <span class="batch-tag">· 11/11 – 1/13 · booked 2026-10-27</span></h2>
       <table><thead><tr><th>日期</th><th>星期</th><th>時段</th><th>狀態</th></tr></thead>
         <tbody id="tb-wwnext"></tbody></table>
     </div>
@@ -267,6 +267,32 @@ function exportCSV(){
   a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
   a.download="jasper_schedule.csv"; a.click();
 }
+</script>
+<script>
+(function(){
+  var RX=/Old Term|舊期|上學期|上一期/;
+  function apply(){
+    document.querySelectorAll('table').forEach(function(t){
+      if(t.closest('details'))return;
+      var card=t.parentElement;
+      while(card&&card!==document.body&&!card.querySelector('h1,h2,h3,h4,.section-badge'))card=card.parentElement;
+      if(!card||card===document.body||card.dataset.otDone)return;
+      card.dataset.otDone='1';
+      var head=card.querySelector('h1,h2,h3,h4,.section-badge');
+      if(!RX.test(head.textContent))return;
+      var top=head;while(top.parentElement!==card)top=top.parentElement;
+      top.classList.add('ot-head');
+      var ar=document.createElement('span');ar.textContent='\u25B6 ';head.insertBefore(ar,head.firstChild);
+      card.classList.add('ot-card','ot-closed');
+      top.addEventListener('click',function(){card.classList.toggle('ot-closed');ar.textContent=card.classList.contains('ot-closed')?'\u25B6 ':'\u25BC ';});
+    });
+  }
+  var st=document.createElement('style');
+  st.textContent='.ot-card.ot-closed>:not(.ot-head){display:none!important}.ot-head{cursor:pointer;user-select:none}.ot-card.ot-closed{opacity:.75}';
+  document.head.appendChild(st);
+  apply();window.addEventListener('load',apply);
+  new MutationObserver(function(){clearTimeout(window.__otT);window.__otT=setTimeout(apply,50);}).observe(document.body,{childList:true,subtree:true});
+})();
 </script>
 </body>
 </html>
