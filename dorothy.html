@@ -99,13 +99,13 @@
   </div>
 
   <div class="card">
-    <h2>新學期 (7/13–10/26)</h2>
+    <h2>舊期 Old Term (7/13–10/26)</h2>
     <table><thead><tr><th class="n">#</th><th>日期 Date</th><th>時間 Time</th><th>出席 Status</th></tr></thead>
     <tbody id="newBody"></tbody></table>
   </div>
 
   <div class="card">
-    <h2>新學期 (11/16起) · 新課卡 New Term</h2>
+    <h2>本期 Current Term (11/16起) · 新課卡</h2>
     <table><thead><tr><th class="n">#</th><th>日期 Date</th><th>時間 Time</th><th>出席 Status</th></tr></thead>
     <tbody id="term3Body"></tbody></table>
   </div>
@@ -202,6 +202,32 @@
     const a=document.createElement("a");a.href=URL.createObjectURL(blob);
     a.download="dorothy_summary.csv";a.click();
   }
+</script>
+<script>
+(function(){
+  var RX=/Old Term|舊期|上學期|上一期/;
+  function apply(){
+    document.querySelectorAll('table').forEach(function(t){
+      if(t.closest('details'))return;
+      var card=t.parentElement;
+      while(card&&card!==document.body&&!card.querySelector('h1,h2,h3,h4,.section-badge'))card=card.parentElement;
+      if(!card||card===document.body||card.dataset.otDone)return;
+      card.dataset.otDone='1';
+      var head=card.querySelector('h1,h2,h3,h4,.section-badge');
+      if(!RX.test(head.textContent))return;
+      var top=head;while(top.parentElement!==card)top=top.parentElement;
+      top.classList.add('ot-head');
+      var ar=document.createElement('span');ar.textContent='\u25B6 ';head.insertBefore(ar,head.firstChild);
+      card.classList.add('ot-card','ot-closed');
+      top.addEventListener('click',function(){card.classList.toggle('ot-closed');ar.textContent=card.classList.contains('ot-closed')?'\u25B6 ':'\u25BC ';});
+    });
+  }
+  var st=document.createElement('style');
+  st.textContent='.ot-card.ot-closed>:not(.ot-head){display:none!important}.ot-head{cursor:pointer;user-select:none}.ot-card.ot-closed{opacity:.75}';
+  document.head.appendChild(st);
+  apply();window.addEventListener('load',apply);
+  new MutationObserver(function(){clearTimeout(window.__otT);window.__otT=setTimeout(apply,50);}).observe(document.body,{childList:true,subtree:true});
+})();
 </script>
 </body>
 </html>
