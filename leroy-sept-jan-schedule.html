@@ -1202,7 +1202,6 @@ renderTrials();
       html += "<div class=\"" + (a.green ? "trial-banner" : "makeup-banner") + "\">\u2757 " + (a.banner ? a.banner : trialTag ? trialTag : a.meeting ? "MEETING :" : "MAKEUP CLASS \u88DC\u8AB2:") + " " + label + " " + a.time + (a.bannerOnly ? "" : " \u2014 " + a.name) + "</div>";
     });
   });
-  html += "<div class=\"trial-banner\">multiple WEEKENDS TRIALS</div>";
   el.innerHTML = html;
 })();
 </script>
